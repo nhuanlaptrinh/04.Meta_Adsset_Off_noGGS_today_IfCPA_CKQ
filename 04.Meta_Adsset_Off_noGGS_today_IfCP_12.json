@@ -1,5 +1,5 @@
 {
-  "name": "04.Meta_Adsset_Off_noGGS_today_IfCP>12",
+  "name": "04.Meta_Adsset_Off_noGGS_today_IfCP>14",
   "nodes": [
     {
       "parameters": {
@@ -15,7 +15,7 @@
       "typeVersion": 1.3,
       "position": [
         -960,
-        1040
+        832
       ],
       "id": "a8ef517e-16d3-40e5-958e-a692953e51ef",
       "name": "Schedule Trigger"
@@ -33,7 +33,7 @@
             {
               "id": "1dda0de4-888e-4d16-9892-0491110769e8",
               "name": "Nguong_CPA",
-              "value": 12000,
+              "value": 14000,
               "type": "number"
             },
             {
@@ -45,7 +45,7 @@
             {
               "id": "fa677240-82bc-4d7f-8920-075213b9bdf2",
               "name": "Cam_Chi_Tieu_Nguong_Duoi",
-              "value": 4000,
+              "value": 12000,
               "type": "number"
             },
             {
@@ -74,7 +74,7 @@
       "typeVersion": 3.4,
       "position": [
         -736,
-        1040
+        832
       ],
       "id": "d7a34fd6-a90d-471e-b794-3f706d6669ae",
       "name": "Thông Số Đầu Vào"
@@ -109,7 +109,7 @@
       "typeVersion": 3.4,
       "position": [
         -512,
-        1040
+        832
       ],
       "id": "b1ebfe1f-8dfb-4003-aa8c-923d055c1bf2",
       "name": "Quy Đổi Theo Tỷ Suất"
@@ -142,7 +142,7 @@
       "typeVersion": 4.1,
       "position": [
         -288,
-        1040
+        832
       ],
       "notesInFlow": true,
       "notes": "Lấy tất cả campaigns"
@@ -156,7 +156,7 @@
       "typeVersion": 1,
       "position": [
         -64,
-        1040
+        832
       ],
       "id": "33326d66-282e-4fc3-abc5-91c809e54500",
       "name": "Split Out Campaigns"
@@ -189,7 +189,7 @@
       "typeVersion": 2.2,
       "position": [
         160,
-        1040
+        832
       ],
       "id": "8f7a3d40-9d85-4d3c-9c01-b5f011a3c7b4",
       "name": "Lọc Campaigns Active"
@@ -226,7 +226,7 @@
       "typeVersion": 4.1,
       "position": [
         384,
-        1040
+        832
       ],
       "notesInFlow": true,
       "notes": "Lấy adsets từ campaigns active"
@@ -239,8 +239,8 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        608,
-        1040
+        576,
+        832
       ],
       "id": "d9229321-d1f4-4d6b-b1f7-e13b8de70ffc",
       "name": "Split Out Adsets"
@@ -272,8 +272,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1056,
-        848
+        1264,
+        704
       ],
       "id": "24712078-fba8-405d-bf9c-3c8bb31beb90",
       "name": "Lọc Adsets ACTIVE"
@@ -285,8 +285,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        848
+        1488,
+        704
       ],
       "id": "3f3aa272-245b-43bb-87e7-c7fd36679bd9",
       "name": "Tính CPA"
@@ -318,8 +318,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1504,
-        848
+        1712,
+        784
       ],
       "id": "b14738e7-2b1e-41dc-87b8-a866f2c79d25",
       "name": "Kiểm tra CPA > Ngưỡng"
@@ -377,8 +377,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1728,
-        848
+        1936,
+        784
       ],
       "id": "2afcf67a-b72a-44e5-8d5d-7cf657681121",
       "name": "Chuẩn bị dữ liệu"
@@ -407,8 +407,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
       "position": [
-        1952,
-        928
+        2160,
+        848
       ]
     },
     {
@@ -418,8 +418,8 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        832,
-        1040
+        768,
+        656
       ],
       "id": "5541234c-2795-48ae-ba67-ff79998b4739",
       "name": "Loop Over Items"
@@ -433,11 +433,53 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1104,
-        720
+        -1008,
+        544
       ],
       "id": "50bc7a20-70e4-4ff7-bb2a-0ce9f9bc0a19",
       "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bcbf93e1-2169-4b60-a2b3-158deb000f7c",
+              "leftValue": "={{ parseFloat($('Split Out Adsets').item.json.insights.data[0].spend) }}",
+              "rightValue": "={{ $('Quy Đổi Theo Tỷ Suất').item.json.Nguong_Duoi }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "b075226f-11f1-4d28-b037-9826597195b5",
+              "leftValue": "={{ parseFloat($('Split Out Adsets').item.json.insights.data[0].spend) }}",
+              "rightValue": "={{ $('Quy Đổi Theo Tỷ Suất').item.json.Nguong_Tren }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1040,
+        672
+      ],
+      "id": "92ab07dd-7bed-420f-87f3-dbf9f9de52f5",
+      "name": "Lọc nhóm trong ngưỡng theo chi tiêu"
     }
   ],
   "pinData": {},
@@ -593,7 +635,7 @@
         [],
         [
           {
-            "node": "Lọc Adsets ACTIVE",
+            "node": "Lọc nhóm trong ngưỡng theo chi tiêu",
             "type": "main",
             "index": 0
           }
@@ -610,13 +652,31 @@
           }
         ]
       ]
+    },
+    "Lọc nhóm trong ngưỡng theo chi tiêu": {
+      "main": [
+        [
+          {
+            "node": "Lọc Adsets ACTIVE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "0b19218a-f57a-43e1-bc19-5ba2a6900206",
+  "versionId": "244a9128-d88a-44cc-9b3a-573ef933202f",
   "meta": {
     "instanceId": "8ae9064574590f4bef62fe6c8cafaae52a5a90dd40cb184103af1049753a2d5d"
   },
